@@ -1,0 +1,27 @@
+/* الحائط (al-Irshad 2:227–229, one mursal report; the dashed chip on every caption): the first letter and 'Ali b.
+   Yaqtin's «ممتثلٌ أمره»; the informers before Harun; at prayer time Harun behind the wall of the room while 'Ali washes;
+   Harun leans in over the wall; the second letter and still water. The words keep to a right-hand column over a soft
+   dark scrim; the house takes the left and centre. On phones the words sit on top over a scrim and the house keeps the
+   lower part. The chips, the note and the gloss («من الخبر … ومن الرسم لا من الخبر …») show on every screen size. One
+   breakpoint (640px), as in the canvas. */
+.hait .stage { background: #07080a; }
+.hait .ht-t { top: 8vh; max-width: min(100%, 33rem); }
+.hait .ht-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 8, 10, .82), rgba(7, 8, 10, .46) 60%, rgba(7, 8, 10, 0));
+}
+.hait .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.hait .kick { color: var(--green-hi); }
+.hait .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.ht-note, .ht-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.ht-note { color: var(--fg-dim); }
+.ht-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .hait .ht-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .hait .ht-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(7, 8, 10, .92) 64%, rgba(7, 8, 10, 0)); }
+  .hait .cap { font-size: .9rem; line-height: 1.74; }
+  .ht-note, .ht-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .hait .ht-t::before { display: none; }
+:root:not(.fx-on) .hait .stage { padding-bottom: 80vh; }
+html.en .ht-note > .en, html.en .ht-gloss > .en { font-size: .88em; }

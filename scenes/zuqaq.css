@@ -1,0 +1,28 @@
+/* في أزقّة المدينة (al-Irshad 2:221–223): Hisham b. Salim and al-Ahwal sit weeping where the lanes part; an old man
+   beckons; spies' shadows at the corners; the walk to the door; inside, «إليّ إليّ…»; the lanes go dark one by one and
+   one way stays lit; people stream to it. The words keep to a right-hand column over a soft dark scrim; the lanes take
+   the left and centre. On phones the words sit on top over a scrim and the lanes keep the lower part. The chips and the
+   gloss («من الخبر … ومن الرسم لا من الخبر …») show on every screen size. One breakpoint (640px), as in the canvas. */
+.zuqaq .stage { background: #14110e; }
+.zuqaq .zq-t { top: 8vh; max-width: min(100%, 33rem); }
+.zuqaq .zq-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(16, 13, 10, .82), rgba(16, 13, 10, .46) 60%, rgba(16, 13, 10, 0));
+}
+.zuqaq .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.zuqaq .zq-q .qt { max-width: 26ch; margin-top: .4rem; font-size: clamp(1.4rem, 2vw + .5rem, 2.4rem); }
+.zuqaq .kick { color: var(--green-hi); }
+.zuqaq .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.zq-note, .zq-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.zq-note { color: var(--fg-dim); }
+.zq-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .zuqaq .zq-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .zuqaq .zq-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(16, 13, 10, .92) 64%, rgba(16, 13, 10, 0)); }
+  .zuqaq .cap { font-size: .92rem; line-height: 1.78; }
+  .zuqaq .zq-q .qt { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+  .zq-note, .zq-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .zuqaq .zq-t::before { display: none; }
+:root:not(.fx-on) .zuqaq .stage { padding-bottom: 80vh; }
+html.en .zq-note > .en, html.en .zq-gloss > .en { font-size: .88em; }

@@ -1,0 +1,30 @@
+/* صُرَر موسى (al-Irshad 2:231–232, 234): a moonlit lane in Medina where four things are left at four doors and the doors
+   open only after he has gone; then a day at his estate in Naqama, al-Bakri's meal and the closed purse; the pull at the
+   end. The words keep to a right-hand column over a soft dark scrim; the lane and the estate take the left and centre.
+   On phones the words sit on top over a scrim and the picture keeps the lower part. Every chip is dashed (al-Mufid's
+   chainless words, Ibn Akhi Tahir's chain). One breakpoint (640px), as in the canvas. */
+.surra .stage { background: #070a12; }
+.surra .sr-t { top: 8vh; max-width: min(100%, 33rem); }
+.surra .sr-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 9, 14, .8), rgba(7, 9, 14, .44) 60%, rgba(7, 9, 14, 0));
+}
+.surra .cap, .surra .qt { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.surra .kick { color: var(--green-hi); }
+.surra .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.sr-note, .sr-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.sr-note { color: var(--fg-dim); }
+.sr-gloss b { color: var(--gold-hi); font-weight: 500; }
+/* by day the column sits on bright sky and palms: a deeper, longer scrim, and a backing under the chip and the note */
+.surra .sr-day::before { inset: -20vh -8vw -36vh -16vw; background: radial-gradient(closest-side, rgba(7, 9, 14, .88), rgba(7, 9, 14, .66) 62%, rgba(7, 9, 14, 0)); }
+.surra .sr-day .src.weak { background: rgba(7, 9, 14, .6); }
+.surra .sr-day .sr-note { color: var(--fg); }
+@media (max-width: 640px) {
+  .surra .sr-t { top: 8vh; left: 0; right: 0; max-width: 100%; } /* below the chapter pill, so the pull's first line is never under it */
+  .surra .sr-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(7, 9, 14, .92) 64%, rgba(7, 9, 14, 0)); }
+  .surra .cap { font-size: .92rem; line-height: 1.78; }
+  .sr-note, .sr-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .surra .sr-t::before { display: none; }
+:root:not(.fx-on) .surra .stage { padding-bottom: 80vh; }
+html.en .sr-note > .en, html.en .sr-gloss > .en { font-size: .88em; }

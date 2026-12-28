@@ -1,0 +1,26 @@
+/* القبّتان (al-Irshad 2:239; al-Kafi 1:476 in the gloss): two covered litters on two mules leave Medina by night, each
+   with horsemen, and part at a fork, one to the Basra road and one to the Kufa road. Nothing inside a litter is drawn.
+   The words keep to a right-hand column over a soft dark scrim; the roads take the left and centre. On phones the words
+   sit on top over a scrim and the roads keep the lower part. The chips and the gloss («من الخبر … ومن الرسم لا من الخبر
+   …») show on every screen size. One breakpoint (640px), as in the canvas. */
+.qubba .stage { background: #05060a; }
+.qubba .qb-t { top: 8vh; max-width: min(100%, 33rem); }
+.qubba .qb-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 6, 10, .82), rgba(5, 6, 10, .44) 60%, rgba(5, 6, 10, 0));
+}
+.qubba .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.qubba .kick { color: var(--green-hi); }
+.qubba .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.qb-note, .qb-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.qb-note { color: var(--fg-dim); }
+.qb-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .qubba .qb-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .qubba .qb-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(5, 6, 10, .92) 64%, rgba(5, 6, 10, 0)); }
+  .qubba .cap { font-size: .92rem; line-height: 1.78; }
+  .qb-note, .qb-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .qubba .qb-t::before { display: none; }
+:root:not(.fx-on) .qubba .stage { padding-bottom: 80vh; }
+html.en .qb-note > .en, html.en .qb-gloss > .en { font-size: .88em; }

@@ -1,0 +1,30 @@
+/* البيت المقفل (عيون أخبار الرضا 2:82; الإرشاد 2:239–240): a year in Basra in the house of 'Isa b. Ja'far. His majlis
+   hall by night, its arcade open on a canal and palms; the locked door of the room in its back wall opens twice (out to
+   the tahur, food in); then the room inside through a year of moons, the listeners' shadows under the door; then the
+   hall again: Harun's letter, the counsel, 'Isa's reply. The words keep to a right-hand column over a soft dark scrim;
+   the hall takes the left and centre. On phones the words sit on top over a scrim and the hall keeps the lower part.
+   The dashed chips and the gloss («من الخبر … ومن الرسم لا من الخبر …») show on every screen size. One breakpoint
+   (640px), as in the canvas. */
+.bayt .stage { background: #07080c; }
+.bayt .by-t { top: 8vh; max-width: min(100%, 33rem); }
+.bayt .by-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 8, 12, .82), rgba(7, 8, 12, .46) 60%, rgba(7, 8, 12, 0));
+}
+.bayt .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.bayt .qt { margin-top: .9rem; font-size: clamp(1.35rem, 1.9vw + .55rem, 2.3rem); max-width: 26ch; }
+.bayt .kick { color: var(--green-hi); }
+.bayt .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.by-note, .by-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.by-note { color: var(--fg-dim); }
+.by-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .bayt .by-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .bayt .by-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(7, 8, 12, .92) 64%, rgba(7, 8, 12, 0)); }
+  .bayt .cap { font-size: .9rem; line-height: 1.74; }
+  .bayt .qt { font-size: 1.22rem; line-height: 1.6; margin-top: .5rem; }
+  .by-note, .by-gloss { font-size: .7rem; line-height: 1.68; }
+}
+html:not(.fx-on) .bayt .by-t::before { display: none; }
+:root:not(.fx-on) .bayt .stage { padding-bottom: 80vh; }
+html.en .by-note > .en, html.en .by-gloss > .en { font-size: .88em; }
