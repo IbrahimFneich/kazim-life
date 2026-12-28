@@ -1,0 +1,28 @@
+/* الدرب: خبر بشر الحافي (Minhaj al-Karama p. 59, chainless, a late book): a lane in Baghdad seen side-on at dusk, a brick
+   house with a lit upper window, the girl at the door, the question and the answer, the man who runs out barefoot and
+   reaches him. The words keep to a right-hand column over a soft dark scrim; the lane takes the left and centre. On
+   phones the words sit on top over a scrim and the lane keeps the lower part. Every chip is dashed (no chain, a late
+   source) and the gloss («من الخبر … ومن الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as
+   in the canvas. */
+.darb .stage { background: #080a14; color: var(--fg); } /* the scene sits inside a paper band: its words are light on dark */
+.darb .db-t { top: 8vh; max-width: min(100%, 33rem); }
+.darb .db-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(6, 8, 16, .84), rgba(6, 8, 16, .5) 60%, rgba(6, 8, 16, 0));
+}
+.darb .cap, .darb .qt { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.darb .db-q .qt { max-width: 24ch; margin-top: .5rem; font-size: clamp(1.4rem, 2vw + .5rem, 2.4rem); }
+.darb .kick { color: var(--green-hi); }
+.darb .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); background: rgba(6, 8, 16, .5); }
+.db-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.db-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .darb .db-t { top: 8vh; left: 0; right: 0; max-width: 100%; } /* below the section pill */
+  .darb .db-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(6, 8, 16, .93) 64%, rgba(6, 8, 16, 0)); }
+  .darb .cap { font-size: .92rem; line-height: 1.78; }
+  .darb .db-q .qt { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+  .db-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .darb .db-t::before { display: none; }
+:root:not(.fx-on) .darb .stage { padding-bottom: 96vh; } /* four caption cards, then the whole picture under them */
+html.en .db-gloss > .en { font-size: .88em; }

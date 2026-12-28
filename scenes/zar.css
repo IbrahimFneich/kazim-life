@@ -1,0 +1,26 @@
+/* زرع العُمَريّ (al-Irshad 2:233–234): an afternoon field at the edge of Medina; he rides in over the 'Umari's crop, sits
+   with him, three stacks of dinars (spent, hoped for, in the purse), the trodden row stands again, dusk. The words keep
+   to a right-hand column over a soft dark scrim; the field takes the left and centre. On phones the words sit on top
+   over a scrim and the field keeps the lower part. The weak-chain chip and the gloss («من الخبر … ومن الرسم لا من الخبر
+   …») show on every screen size. One breakpoint (640px), as in the canvas. */
+.zar .stage { background: #0c0d08; }
+.zar .zr-t { top: 8vh; max-width: min(100%, 33rem); }
+.zar .zr-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(10, 11, 7, .8), rgba(10, 11, 7, .44) 60%, rgba(10, 11, 7, 0));
+}
+.zar .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.zar .kick { color: var(--green-hi); }
+.zar .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.zr-note, .zr-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.zr-note { color: var(--fg-dim); }
+.zr-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .zar .zr-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .zar .zr-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(10, 11, 7, .92) 64%, rgba(10, 11, 7, 0)); }
+  .zar .cap { font-size: .92rem; line-height: 1.78; }
+  .zr-note, .zr-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .zar .zr-t::before { display: none; }
+:root:not(.fx-on) .zar .stage { padding-bottom: 80vh; }
+html.en .zr-note > .en, html.en .zr-gloss > .en { font-size: .88em; }

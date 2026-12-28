@@ -1,0 +1,27 @@
+/* على شفير القبر (al-Kafi 1:476; al-Irshad 2:243; al-Ghayba pp23–24): Maqabir Quraysh at Bab al-Tibn at sunset; the bier
+   carried out of the gate to an open grave, the messenger, the drape lifted toward Abu al-Mada at the head, the men round
+   the grave, the fresh mound. The words keep to a right-hand column over a deep dark scrim (the evening sky behind them
+   is bright); the cemetery takes the left and centre. On phones the words sit on top (8vh, under the chapter pill) over a
+   scrim and the picture keeps the lower part. al-Kafi's chip is plain (al-Kulayni's words); al-Irshad's (the combined
+   report) and al-Ghayba's (no chain to Yunus here) are dashed. One breakpoint (640px), as in the canvas. */
+.shafir .stage { background: #0b0a0e; }
+.shafir .sf-t { top: 8vh; max-width: min(100%, 33rem); }
+.shafir .sf-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -20vh -8vw -36vh -16vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(10, 9, 14, .88), rgba(10, 9, 14, .66) 62%, rgba(10, 9, 14, 0));
+}
+.shafir .cap, .shafir .qt { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.shafir .kick { color: var(--green-hi); }
+.shafir .src { background: rgba(10, 9, 14, .6); }
+.shafir .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.sf-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.sf-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .shafir .sf-t { top: 8vh; left: 0; right: 0; max-width: 100%; } /* below the chapter pill */
+  .shafir .sf-t::before { inset: -8vh 0 -8vh; background: linear-gradient(to bottom, rgba(10, 9, 14, .92) 66%, rgba(10, 9, 14, 0)); }
+  .shafir .cap { font-size: .92rem; line-height: 1.78; }
+  .sf-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .shafir .sf-t::before { display: none; }
+:root:not(.fx-on) .shafir .stage { padding-bottom: 80vh; }
+html.en .sf-gloss > .en { font-size: .88em; }
